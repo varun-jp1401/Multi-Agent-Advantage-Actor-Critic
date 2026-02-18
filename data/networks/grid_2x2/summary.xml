@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2026-02-18T09:42:35.986561+05:30 by Eclipse SUMO GUI 1.26.0
+<sumoConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/sumoConfiguration.xsd">
+
+    <input>
+        <net-file value="data/networks/grid_2x2/network.net.xml"/>
+        <route-files value="data/networks/grid_2x2/routes.rou.xml"/>
+    </input>
+
+    <output>
+        <summary-output value="data/networks/grid_2x2/summary.xml"/>
+        <tripinfo-output value="data/networks/grid_2x2/tripinfo.xml"/>
+    </output>
+
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+        <step-length value="1"/>
+    </time>
+
+    <traci_server>
+        <remote-port value="61044"/>
+    </traci_server>
+
+    <random_number>
+        <seed value="42"/>
+    </random_number>
+
+    <gui_only>
+        <quit-on-end value="true"/>
+        <start value="true"/>
+        <delay value="100"/>
+    </gui_only>
+
+</sumoConfiguration>
+-->
+
+<summary xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/summary_file.xsd">
+    <step time="0.00" loaded="0" inserted="0" running="0" waiting="0" ended="0" arrived="0" collisions="0" teleports="0" halting="0" stopped="0" meanWaitingTime="-1.00" meanTravelTime="-1.00" meanSpeed="-1.00" meanSpeedRelative="-1.00" discarded="0" duration="0"/>
+    <step time="1.00" loaded="0" inserted="0" running="0" waiting="0" ended="0" arrived="0" collisions="0" teleports="0" halting="0" stopped="0" meanWaitingTime="-1.00" meanTravelTime="-1.00" meanSpeed="-1.00" meanSpeedRelative="-1.00" discarded="0" duration="0"/>
+    <step time="2.00" loaded="1" inserted="1" running="1" waiting="0" ended="0" arrived="0" collisions="0" teleports="0" halting="1" stopped="0" meanWaitingTime="0.00" meanTravelTime="-1.00" meanSpeed="0.00" meanSpeedRelative="0.00" discarded="0" duration="0"/>
+    <step time="3.00" loaded="2" inserted="2" running="2" waiting="0" ended="0" arrived="0" collisions="0" teleports="0" halting="1" stopped="0" meanWaitingTime="0.00" meanTravelTime="-1.00" meanSpeed="1.28" meanSpeedRelative="0.09" discarded="0" duration="1"/>
+    <step time="4.00" loaded="3" inserted="3" running="3" waiting="0" ended="0" arrived="0" collisions="0" teleports="0" halting="1" stopped="0" meanWaitingTime="0.00" meanTravelTime="-1.00" meanSpeed="2.22" meanSpeedRelative="0.16" discarded="0" duration="0"/>
+    <step time="5.00" loaded="5" inserted="3" running="3" waiting="2" ended="0" arrived="0" collisions="0" teleports="0" halting="0" stopped="0" meanWaitingTime="0.00" meanTravelTime="-1.00" meanSpeed="4.21" meanSpeedRelative="0.30" discarded="0" duration="0"/>
+    <step time="6.00" loaded="6" inserted="5" running="5" waiting="1" ended="0" arrived="0" collisions="0" teleports="0" halting="2" stopped="0" meanWaitingTime="0.20" meanTravelTime="-1.00" meanSpeed="3.86" meanSpeedRelative="0.28" discarded="0" duration="1"/>
+    <step time="7.00" loaded="6" inserted="6" running="6" waiting="0" ended="0" arrived="0" collisions="0" teleports="0" halting="1" stopped="0" meanWaitingTime="0.50" meanTravelTime="-1.00" meanSpeed="4.85" meanSpeedRelative="0.35" discarded="0" duration="0"/>
+    <step time="8.00" loaded="7" inserted="6" running="6" waiting="1" ended="0" arrived="0" collisions="0" teleports="0" halting="0" stopped="0" meanWaitingTime="0.50" meanTravelTime="-1.00" meanSpeed="6.79" meanSpeedRelative="0.49" discarded="0" duration="1"/>
+    <step time="9.00" loaded="8" inserted="7" running="7" waiting="1" ended="0" arrived="0" collisions="0" teleports="0" halting="1" stopped="0" meanWaitingTime="0.57" meanTravelTime="-1.00" meanSpeed="7.15" meanSpeedRelative="0.51" discarded="0" duration="0"/>
+    <step time="10.00" loaded="10" inserted="9" running="9" waiting="1" ended="0" arrived="0" collisions="0" teleports="0" halting="2" stopped="0" meanWaitingTime="0.56" meanTravelTime="-1.00" meanSpeed="6.98" meanSpeedRelative="0.50" discarded="0" duration="0"/>
+    <step time="11.00" loaded="10" inserted="9" running="9" waiting="1" ended="0" arrived="0" collisions="0" teleports="0" halting="0" stopped="0" meanWaitingTime="0.56" meanTravelTime="-1.00" meanSpeed="8.59" meanSpeedRelative="0.62" discarded="0" duration="0"/>
+    <step time="12.00" loaded="11" inserted="10" running="10" waiting="1" ended="0" arrived="0" collisions="0" teleports="0" halting="1" stopped="0" meanWaitingTime="0.70" meanTravelTime="-1.00" meanSpeed="8.83" meanSpeedRelative="0.64" discarded="0" duration="0"/>
+    <step time="13.00" loaded="11" inserted="11" running="11" waiting="0" ended="0" arrived="0" collisions="0" teleports="0" halting="1" stopped="0" meanWaitingTime="0.73" meanTravelTime="-1.00" meanSpeed="9.24" meanSpeedRelative="0.67" discarded="0" duration="1"/>
+    <step time="14.00" loaded="12" inserted="12" running="12" waiting="0" ended="0" arrived="0" collisions="0" teleports="0" halting="1" stopped="0" meanWaitingTime="0.67" meanTravelTime="-1.00" meanSpeed="9.24" meanSpeedRelative="0.66" discarded="0" duration="0"/>
+</summary>

@@ -1,0 +1,34 @@
+\begin{abstract}
+
+Traffic signal control is a critical challenge in urban transportation systems, 
+directly impacting congestion, fuel consumption, and commuter satisfaction. 
+Traditional fixed-time controllers lack adaptability to dynamic traffic patterns, 
+while conventional adaptive methods require extensive manual tuning. We propose 
+a Multi-Agent Advantage Actor-Critic (MA2C) approach for decentralized traffic 
+signal control, where lane-level agents learn coordinated signal timing through 
+deep reinforcement learning.
+
+Our MA2C implementation employs shared actor-critic neural networks across 16 
+lane agents in a 2×2 urban grid network. Each agent observes local traffic 
+conditions (queue length, waiting time, occupancy, and signal phase) and learns 
+to select optimal signal phases that minimize network-wide congestion. The shared 
+network architecture enables parameter-efficient learning while maintaining 
+distributed control.
+
+We evaluate our approach against Fixed-Time and Vehicle Actuated Control (VAC) 
+baselines using SUMO traffic simulations. Results demonstrate that MA2C achieves 
+4.75s average waiting time, representing a 
+94.6\% improvement over Fixed-Time control 
+(87.97s) and 72.2\% improvement 
+over VAC (17.07s). Training analysis reveals clear 
+convergence with 45.8\% 
+improvement from early to late training phases.
+
+Our work demonstrates that multi-agent reinforcement learning can effectively 
+optimize urban traffic signal control, achieving significant performance gains 
+while maintaining scalability through parameter sharing and decentralized execution.
+
+\end{abstract}
+
+\keywords{Traffic Signal Control, Multi-Agent Reinforcement Learning, 
+Actor-Critic, Deep Learning, Urban Transportation}

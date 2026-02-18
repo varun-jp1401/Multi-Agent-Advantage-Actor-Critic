@@ -1,0 +1,42 @@
+{
+  "n_0_0": {
+    "controlled_lanes": [
+      "e_0_1_to_0_0_1",
+      "e_1_0_to_0_0_0",
+      "e_0_1_to_0_0_0",
+      "e_1_0_to_0_0_1"
+    ],
+    "num_lanes": 4,
+    "num_agents": 4
+  },
+  "n_0_1": {
+    "controlled_lanes": [
+      "e_0_0_to_0_1_0",
+      "e_1_1_to_0_1_1",
+      "e_1_1_to_0_1_0",
+      "e_0_0_to_0_1_1"
+    ],
+    "num_lanes": 4,
+    "num_agents": 4
+  },
+  "n_1_0": {
+    "controlled_lanes": [
+      "e_1_1_to_1_0_0",
+      "e_1_1_to_1_0_1",
+      "e_0_0_to_1_0_1",
+      "e_0_0_to_1_0_0"
+    ],
+    "num_lanes": 4,
+    "num_agents": 4
+  },
+  "n_1_1": {
+    "controlled_lanes": [
+      "e_1_0_to_1_1_1",
+      "e_1_0_to_1_1_0",
+      "e_0_1_to_1_1_0",
+      "e_0_1_to_1_1_1"
+    ],
+    "num_lanes": 4,
+    "num_agents": 4
+  }
+}

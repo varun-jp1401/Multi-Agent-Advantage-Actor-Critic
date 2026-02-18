@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+venv/
+marl_traffic/
+env/
+*.egg-info/
+.ipynb_checkpoints/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+
+
+
+
+
+# Large media files
+*.mp4
+*.avi
+*.gif
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Keep structure files
+!.gitkeep

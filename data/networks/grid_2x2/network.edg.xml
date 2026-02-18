@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+       xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    
+    <!-- Horizontal Roads (East-West) -->
+    <!-- Row 0 -->
+    <edge id="e_0_0_to_0_1" from="n_0_0" to="n_0_1" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="e_0_1_to_0_0" from="n_0_1" to="n_0_0" numLanes="2" speed="13.89" priority="2"/>
+    
+    <!-- Row 1 -->
+    <edge id="e_1_0_to_1_1" from="n_1_0" to="n_1_1" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="e_1_1_to_1_0" from="n_1_1" to="n_1_0" numLanes="2" speed="13.89" priority="2"/>
+    
+    <!-- Vertical Roads (North-South) -->
+    <!-- Column 0 -->
+    <edge id="e_0_0_to_1_0" from="n_0_0" to="n_1_0" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="e_1_0_to_0_0" from="n_1_0" to="n_0_0" numLanes="2" speed="13.89" priority="2"/>
+    
+    <!-- Column 1 -->
+    <edge id="e_0_1_to_1_1" from="n_0_1" to="n_1_1" numLanes="2" speed="13.89" priority="2"/>
+    <edge id="e_1_1_to_0_1" from="n_1_1" to="n_0_1" numLanes="2" speed="13.89" priority="2"/>
+    
+</edges>

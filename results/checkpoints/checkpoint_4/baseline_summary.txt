@@ -1,0 +1,16 @@
+======================================================================
+BASELINE CONTROLLERS PERFORMANCE SUMMARY
+======================================================================
+
+Fixed-Time Controller:
+  Avg Waiting Time: 87.97 ± 5.43s
+  Avg Queue Length: 8.62 ± 0.38
+  Avg Reward: -66440.80 ± 4041.34
+
+Vehicle Actuated Control (VAC):
+  Avg Waiting Time: 17.07 ± 2.27s
+  Avg Queue Length: 3.27 ± 0.20
+  Avg Reward: -13464.80 ± 1699.83
+
+VAC Improvement over Fixed-Time:
+  Waiting Time: +80.6%

@@ -1,0 +1,161 @@
+checkpoint: 3
+status: FROZEN
+frozen_date: '2026-02-16'
+state_space:
+  description: Per-lane state observation for MA2C agents
+  type: continuous
+  features:
+  - name: queue_length
+    description: Number of vehicles halting/queuing on the lane
+    unit: vehicles
+    range:
+    - 0
+    - 50
+    normalization: min-max
+    normalized_range:
+    - 0.0
+    - 1.0
+  - name: waiting_time
+    description: Cumulative waiting time of all vehicles on lane
+    unit: seconds
+    range:
+    - 0
+    - 300
+    normalization: min-max
+    normalized_range:
+    - 0.0
+    - 1.0
+  - name: occupancy
+    description: Percentage of lane occupied by vehicles
+    unit: percentage
+    range:
+    - 0
+    - 100
+    normalization: divide-by-100
+    normalized_range:
+    - 0.0
+    - 1.0
+  - name: time_since_last_green
+    description: Time elapsed since this lane had green light
+    unit: seconds
+    range:
+    - 0
+    - 120
+    normalization: min-max
+    normalized_range:
+    - 0.0
+    - 1.0
+  - name: current_phase
+    description: One-hot encoding of current signal phase
+    unit: categorical
+    encoding: one-hot
+    num_phases: 4
+    phase_mapping:
+      0: NS_Green
+      1: NS_Yellow
+      2: EW_Green
+      3: EW_Yellow
+  dimension: 8
+  calculation: queue(1) + waiting(1) + occupancy(1) + time_since_green(1) + phase_one_hot(4)
+    = 8
+action_space:
+  description: Discrete phase selection for traffic signal control
+  type: discrete
+  num_actions: 4
+  actions:
+  - id: 0
+    name: NS_Green
+    description: North-South green, East-West red
+    phase_index: 0
+    state_pattern: rrGGrrGG
+    typical_duration: 30
+  - id: 1
+    name: NS_Yellow
+    description: North-South yellow transition
+    phase_index: 1
+    state_pattern: rryyrryy
+    typical_duration: 3
+  - id: 2
+    name: EW_Green
+    description: East-West green, North-South red
+    phase_index: 2
+    state_pattern: GGrrGGrr
+    typical_duration: 30
+  - id: 3
+    name: EW_Yellow
+    description: East-West yellow transition
+    phase_index: 3
+    state_pattern: yyrryyrr
+    typical_duration: 3
+  constraints:
+    min_green_time: 10
+    max_green_time: 60
+    yellow_time: 3
+    all_red_time: 0
+  action_selection_strategy: policy_based
+  notes: Agents select target phase; system handles yellow transitions
+reward_function:
+  description: Weighted negative reward penalizing congestion
+  type: immediate_reward
+  formula: "r_t = -(\u03B1 \xD7 \u0394waiting_time + \u03B2 \xD7 \u0394queue_length)"
+  components:
+  - name: waiting_time_penalty
+    description: Change in total waiting time
+    symbol: "\u0394waiting_time"
+    weight: "\u03B1"
+    weight_value: 1.0
+    unit: seconds
+    calculation: sum of waiting times across all lanes
+  - name: queue_length_penalty
+    description: Change in total queue length
+    symbol: "\u0394queue_length"
+    weight: "\u03B2"
+    weight_value: 0.5
+    unit: vehicles
+    calculation: sum of halting vehicles across all lanes
+  mathematical_form: "r_t = -(1.0 \xD7 waiting_time + 0.5 \xD7 queue_length)"
+  optimization_goal: maximize
+  expected_range:
+  - -1000
+  - 0
+  normalization: none
+  notes:
+  - Negative reward encourages minimizing congestion
+  - Waiting time weighted higher than queue length
+  - Reward computed per step (every 5 seconds)
+  - Individual lane rewards summed for global performance
+mdp_formulation:
+  name: Multi-Agent Traffic Signal Control MDP
+  description: Markov Decision Process formulation for MA2C
+  state_space:
+    S: Cartesian product of all lane states
+    dimension_per_agent: 8
+    total_agents: 16
+    global_state_dim: 128
+  action_space:
+    A: Discrete phase selection per intersection
+    dimension_per_agent: 4
+    total_agents: 16
+    note: Lane agents share actions at intersection level
+  transition_function:
+    T: s_{t+1} = T(s_t, a_t)
+    description: SUMO traffic simulator dynamics
+    stochastic: true
+    deterministic_component: traffic flow physics
+    stochastic_component: vehicle arrival randomness
+  reward_function:
+    R: "R(s_t, a_t) \u2192 r_t"
+    structure: immediate reward
+    scope: per-lane, aggregated globally
+  discount_factor:
+    "\u03B3": 0.99
+    description: Standard RL discount factor
+    justification: Long-term planning with slight preference for immediate rewards
+  time_step:
+    "\u0394t": 5
+    unit: seconds
+    description: Decision interval for MA2C agents
+  episode_length:
+    T_max: 3600
+    unit: seconds
+    description: 1 hour simulation episodes

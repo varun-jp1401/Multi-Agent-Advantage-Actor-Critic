@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/edges_file.xsd">
+    <!-- Horizontal edges (left to right) -->
+    <!-- Row 0 -->
+    <edge id="left_to_0_0" from="n_left_0" to="n_0_0" numLanes="2" speed="13.89"/>
+    <edge id="0_0_to_1_0" from="n_0_0" to="n_1_0" numLanes="2" speed="13.89"/>
+    <edge id="1_0_to_2_0" from="n_1_0" to="n_2_0" numLanes="2" speed="13.89"/>
+    <edge id="2_0_to_right" from="n_2_0" to="n_right_0" numLanes="2" speed="13.89"/>
+    
+    <!-- Row 1 -->
+    <edge id="left_to_0_1" from="n_left_1" to="n_0_1" numLanes="2" speed="13.89"/>
+    <edge id="0_1_to_1_1" from="n_0_1" to="n_1_1" numLanes="2" speed="13.89"/>
+    <edge id="1_1_to_2_1" from="n_1_1" to="n_2_1" numLanes="2" speed="13.89"/>
+    <edge id="2_1_to_right" from="n_2_1" to="n_right_1" numLanes="2" speed="13.89"/>
+    
+    <!-- Row 2 -->
+    <edge id="left_to_0_2" from="n_left_2" to="n_0_2" numLanes="2" speed="13.89"/>
+    <edge id="0_2_to_1_2" from="n_0_2" to="n_1_2" numLanes="2" speed="13.89"/>
+    <edge id="1_2_to_2_2" from="n_1_2" to="n_2_2" numLanes="2" speed="13.89"/>
+    <edge id="2_2_to_right" from="n_2_2" to="n_right_2" numLanes="2" speed="13.89"/>
+    
+    <!-- Horizontal edges (right to left) -->
+    <!-- Row 0 -->
+    <edge id="right_to_2_0" from="n_right_0" to="n_2_0" numLanes="2" speed="13.89"/>
+    <edge id="2_0_to_1_0_rev" from="n_2_0" to="n_1_0" numLanes="2" speed="13.89"/>
+    <edge id="1_0_to_0_0_rev" from="n_1_0" to="n_0_0" numLanes="2" speed="13.89"/>
+    <edge id="0_0_to_left" from="n_0_0" to="n_left_0" numLanes="2" speed="13.89"/>
+    
+    <!-- Row 1 -->
+    <edge id="right_to_2_1" from="n_right_1" to="n_2_1" numLanes="2" speed="13.89"/>
+    <edge id="2_1_to_1_1_rev" from="n_2_1" to="n_1_1" numLanes="2" speed="13.89"/>
+    <edge id="1_1_to_0_1_rev" from="n_1_1" to="n_0_1" numLanes="2" speed="13.89"/>
+    <edge id="0_1_to_left" from="n_0_1" to="n_left_1" numLanes="2" speed="13.89"/>
+    
+    <!-- Row 2 -->
+    <edge id="right_to_2_2" from="n_right_2" to="n_2_2" numLanes="2" speed="13.89"/>
+    <edge id="2_2_to_1_2_rev" from="n_2_2" to="n_1_2" numLanes="2" speed="13.89"/>
+    <edge id="1_2_to_0_2_rev" from="n_1_2" to="n_0_2" numLanes="2" speed="13.89"/>
+    <edge id="0_2_to_left" from="n_0_2" to="n_left_2" numLanes="2" speed="13.89"/>
+    
+    <!-- Vertical edges (bottom to top) -->
+    <!-- Column 0 -->
+    <edge id="bottom_to_0_0" from="n_bottom_0" to="n_0_0" numLanes="2" speed="13.89"/>
+    <edge id="0_0_to_0_1" from="n_0_0" to="n_0_1" numLanes="2" speed="13.89"/>
+    <edge id="0_1_to_0_2" from="n_0_1" to="n_0_2" numLanes="2" speed="13.89"/>
+    <edge id="0_2_to_top" from="n_0_2" to="n_top_0" numLanes="2" speed="13.89"/>
+    
+    <!-- Column 1 -->
+    <edge id="bottom_to_1_0" from="n_bottom_1" to="n_1_0" numLanes="2" speed="13.89"/>
+    <edge id="1_0_to_1_1" from="n_1_0" to="n_1_1" numLanes="2" speed="13.89"/>
+    <edge id="1_1_to_1_2" from="n_1_1" to="n_1_2" numLanes="2" speed="13.89"/>
+    <edge id="1_2_to_top" from="n_1_2" to="n_top_1" numLanes="2" speed="13.89"/>
+    
+    <!-- Column 2 -->
+    <edge id="bottom_to_2_0" from="n_bottom_2" to="n_2_0" numLanes="2" speed="13.89"/>
+    <edge id="2_0_to_2_1" from="n_2_0" to="n_2_1" numLanes="2" speed="13.89"/>
+    <edge id="2_1_to_2_2" from="n_2_1" to="n_2_2" numLanes="2" speed="13.89"/>
+    <edge id="2_2_to_top" from="n_2_2" to="n_top_2" numLanes="2" speed="13.89"/>
+    
+    <!-- Vertical edges (top to bottom) -->
+    <!-- Column 0 -->
+    <edge id="top_to_0_2" from="n_top_0" to="n_0_2" numLanes="2" speed="13.89"/>
+    <edge id="0_2_to_0_1_rev" from="n_0_2" to="n_0_1" numLanes="2" speed="13.89"/>
+    <edge id="0_1_to_0_0_rev" from="n_0_1" to="n_0_0" numLanes="2" speed="13.89"/>
+    <edge id="0_0_to_bottom" from="n_0_0" to="n_bottom_0" numLanes="2" speed="13.89"/>
+    
+    <!-- Column 1 -->
+    <edge id="top_to_1_2" from="n_top_1" to="n_1_2" numLanes="2" speed="13.89"/>
+    <edge id="1_2_to_1_1_rev" from="n_1_2" to="n_1_1" numLanes="2" speed="13.89"/>
+    <edge id="1_1_to_1_0_rev" from="n_1_1" to="n_1_0" numLanes="2" speed="13.89"/>
+    <edge id="1_0_to_bottom" from="n_1_0" to="n_bottom_1" numLanes="2" speed="13.89"/>
+    
+    <!-- Column 2 -->
+    <edge id="top_to_2_2" from="n_top_2" to="n_2_2" numLanes="2" speed="13.89"/>
+    <edge id="2_2_to_2_1_rev" from="n_2_2" to="n_2_1" numLanes="2" speed="13.89"/>
+    <edge id="2_1_to_2_0_rev" from="n_2_1" to="n_2_0" numLanes="2" speed="13.89"/>
+    <edge id="2_0_to_bottom" from="n_2_0" to="n_bottom_2" numLanes="2" speed="13.89"/>
+</edges>

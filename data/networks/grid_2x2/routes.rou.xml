@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+        xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/routes_file.xsd">
+    
+    <!-- Vehicle Types -->
+    <vType id="car" length="5.0" maxSpeed="50.0" accel="2.6" decel="4.5" sigma="0.5" color="1,1,0"/>
+    
+    <!-- Routes (Various paths through network) -->
+    <route id="route_ns" edges="e_0_0_to_1_0 e_1_0_to_1_1"/>
+    <route id="route_sn" edges="e_1_0_to_0_0 e_0_0_to_0_1"/>
+    <route id="route_ew" edges="e_0_0_to_0_1 e_0_1_to_1_1"/>
+    <route id="route_we" edges="e_0_1_to_0_0 e_0_0_to_1_0"/>
+    
+    <!-- Traffic Flows (Medium demand for testing) -->
+    <flow id="flow_ns" type="car" route="route_ns" begin="0" end="3600" probability="0.15"/>
+    <flow id="flow_sn" type="car" route="route_sn" begin="0" end="3600" probability="0.15"/>
+    <flow id="flow_ew" type="car" route="route_ew" begin="0" end="3600" probability="0.15"/>
+    <flow id="flow_we" type="car" route="route_we" begin="0" end="3600" probability="0.15"/>
+    
+</routes>

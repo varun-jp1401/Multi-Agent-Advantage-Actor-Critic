@@ -1,0 +1,120 @@
+\section{Methodology}
+
+\subsection{Problem Formulation}
+
+We formulate traffic signal control as a Markov Decision Process (MDP) defined 
+by the tuple $\langle \mathcal{S}, \mathcal{A}, \mathcal{T}, \mathcal{R}, \gamma \rangle$.
+
+\subsubsection{State Space}
+
+Each lane-level agent $i$ observes an 8-dimensional state vector:
+
+\begin{equation}
+s_i = [q_i, w_i, o_i, t_i, \phi_i] \in \mathbb{R}^8
+\end{equation}
+
+where $q_i \in [0,1]$ is normalized queue length, $w_i \in [0,1]$ is normalized 
+waiting time, $o_i \in [0,1]$ is lane occupancy, $t_i \in [0,1]$ is normalized 
+time since last green, and $\phi_i \in \{0,1\}^4$ is a one-hot encoding of 
+the current signal phase. The global state comprises all 16 
+lane states: $s \in \mathbb{R}^{128}$.
+
+\subsubsection{Action Space}
+
+The action space $\mathcal{A} = \{0, 1, 2, 3\}$ represents discrete signal 
+phase selection:
+\begin{itemize}
+    \item $a=0$: North-South green phase (30s nominal)
+    \item $a=1$: North-South yellow transition (3s fixed)
+    \item $a=2$: East-West green phase (30s nominal)
+    \item $a=3$: East-West yellow transition (3s fixed)
+\end{itemize}
+
+Subject to safety constraints: $t_{\text{green}} \in [10, 60]$ seconds and 
+$t_{\text{yellow}} = 3$ seconds.
+
+\subsubsection{Reward Function}
+
+The immediate reward at timestep $t$ penalizes congestion:
+
+\begin{equation}
+r_t = -\left(\alpha \sum_{i=1}^{N} w_i(t) + \beta \sum_{i=1}^{N} q_i(t)\right)
+\end{equation}
+
+where $\alpha = 1.0$ and 
+$\beta = 0.5$ are weights 
+for waiting time and queue length penalties, and $N=16$ is the number of lanes. 
+The objective is to maximize cumulative discounted reward with discount factor 
+$\gamma = 0.99$.
+
+\subsection{MA2C Architecture}
+
+Our Multi-Agent Advantage Actor-Critic implementation uses shared neural networks 
+across all lane agents for parameter efficiency.
+
+\subsubsection{Actor Network}
+
+The actor network $\pi_\theta(a|s)$ maps states to action probability distributions:
+
+\begin{equation}
+\pi_\theta(a|s) = \text{softmax}(f_\theta(s))
+\end{equation}
+
+where $f_\theta$ is a feedforward network with architecture: 
+Input(8) → Dense(128) → ReLU → Dense(128) → ReLU → 
+Dense(4) → Softmax.
+
+\subsubsection{Critic Network}
+
+The critic network $V_\phi(s)$ estimates state values:
+
+\begin{equation}
+V_\phi(s) = g_\phi(s)
+\end{equation}
+
+with identical architecture except for a scalar output layer.
+
+\subsubsection{Training Algorithm}
+
+We employ the Advantage Actor-Critic algorithm with Generalized Advantage 
+Estimation (GAE). The advantage function is:
+
+\begin{equation}
+A^{GAE}_t = \sum_{k=0}^{\infty} (\gamma \tau)^k \delta_{t+k}
+\end{equation}
+
+where $\delta_t = r_t + \gamma V_\phi(s_{t+1}) - V_\phi(s_t)$ and $\tau = 0.95$ 
+is the GAE parameter. Networks are optimized using:
+
+\begin{align}
+\mathcal{L}_{\text{actor}} &= -\mathbb{E}[A_t \log \pi_\theta(a_t|s_t)] - \beta_H H(\pi_\theta) \\
+\mathcal{L}_{\text{critic}} &= \mathbb{E}[(V_\phi(s_t) - R_t)^2]
+\end{align}
+
+where $H(\pi_\theta)$ is the entropy bonus ($\beta_H = 0.01$) and $R_t$ is the 
+discounted return.
+
+\subsection{Experimental Setup}
+
+\subsubsection{Network Topology}
+
+Experiments are conducted on a 2×2 urban grid network with 4 signalized intersections. 
+Each intersection controls 4 incoming lanes (2 per approach), resulting in 16 
+lane-level agents. Road segments are 200 meters with 50 km/h speed limits.
+
+\subsubsection{Baseline Methods}
+
+We compare against:
+\begin{enumerate}
+    \item \textbf{Fixed-Time}: Cyclic controller with fixed phase durations 
+          (30s green, 3s yellow, 66s cycle).
+    \item \textbf{Vehicle Actuated Control (VAC)}: Adaptive controller extending 
+          green phases (10-60s) when vehicle count exceeds threshold (5 vehicles).
+\end{enumerate}
+
+\subsubsection{Implementation Details}
+
+Training uses Adam optimizers with learning rates $\alpha_{\text{actor}} = 3 \times 10^{-4}$ 
+and $\alpha_{\text{critic}} = 10^{-3}$. Models train for 100 
+episodes with 5-second decision intervals. All methods use identical traffic demand 
+patterns and reward functions for fair comparison.

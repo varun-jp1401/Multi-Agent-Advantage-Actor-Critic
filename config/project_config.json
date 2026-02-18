@@ -1,0 +1,104 @@
+{
+  "project": {
+    "name": "MA2C Traffic Signal Control",
+    "version": "1.0.0",
+    "description": "Optimization of Dynamic Signals Using Agentic AI",
+    "authors": [
+      "Apoorv Tiwari (2362037)",
+      "Arnav Jain (2362039)",
+      "Varun John Paul (2362189)",
+      "Yeruva Jaswitha Sharon (2362193)"
+    ],
+    "supervisor": "Dr. Shiju George",
+    "institution": "CHRIST University, Bangalore"
+  },
+  "visualization": {
+    "enabled": true,
+    "sumo_gui": true,
+    "screenshot_capture": true,
+    "plot_generation": true,
+    "figure_format": "png",
+    "figure_dpi": 300,
+    "figure_size": [
+      10,
+      6
+    ],
+    "color_scheme": "seaborn",
+    "save_all_plots": true
+  },
+  "network": {
+    "type": "grid_2x2",
+    "intersections": 4,
+    "block_length_m": 200,
+    "lanes_per_road": 2,
+    "speed_limit_kmh": 50,
+    "traffic_light_type": "static",
+    "cycle_time_s": 60
+  },
+  "experiment": {
+    "random_seed": 42,
+    "simulation_duration_s": 3600,
+    "step_length_s": 1.0,
+    "num_evaluation_seeds": 5
+  },
+  "checkpoints": {
+    "1": {
+      "name": "Environment Setup",
+      "status": "complete",
+      "completed_date": "2026-02-14"
+    },
+    "2": {
+      "name": "Network Generation",
+      "status": "complete",
+      "completed_date": "2026-02-14",
+      "network_frozen": true
+    },
+    "3": {
+      "name": "SAR Freeze",
+      "status": "complete",
+      "completed_date": "2026-02-16",
+      "sar_frozen": true,
+      "state_dim": 8,
+      "action_dim": 4
+    },
+    "4": {
+      "name": "Baselines",
+      "status": "complete",
+      "completed_date": "2026-02-16",
+      "baselines_tested": [
+        "fixed_time",
+        "vac"
+      ],
+      "fixed_time_waiting": 87.96722222222222,
+      "vac_waiting": 17.066944444444445
+    },
+    "5": {
+      "name": "MA2C Implementation",
+      "status": "complete",
+      "architecture": "MA2C",
+      "actor_params": 18180,
+      "critic_params": 17793
+    },
+    "6": {
+      "name": "Training",
+      "status": "complete",
+      "episodes_trained": 100,
+      "final_waiting": 25.81388888888889
+    },
+    "7": {
+      "name": "Experiments",
+      "status": "pending"
+    },
+    "8": {
+      "name": "Statistical Analysis",
+      "status": "complete",
+      "plots_generated": 3
+    },
+    "9": {
+      "name": "Final Validation",
+      "status": "complete",
+      "completion_date": "2026-02-15"
+    }
+  },
+  "project_status": "COMPLETE"
+}

@@ -1,0 +1,104 @@
+{
+  "checkpoint": 4,
+  "frozen_sar": true,
+  "baselines": {
+    "fixed_time": {
+      "controller": "Fixed-Time",
+      "num_episodes": 5,
+      "mean_waiting_time": 87.96722222222222,
+      "std_waiting_time": 5.426606520960716,
+      "mean_queue_length": 8.623333333333335,
+      "std_queue_length": 0.3773950266933036,
+      "mean_throughput": 22746.4,
+      "std_throughput": 650.0235688034704,
+      "mean_reward": -66440.8,
+      "std_reward": 4041.340972993989,
+      "all_episodes": [
+        {
+          "avg_waiting_time": 89.01388888888889,
+          "avg_queue_length": 8.683333333333334,
+          "total_throughput": 23127,
+          "total_reward": -67216.0,
+          "avg_reward": -93.35555555555555
+        },
+        {
+          "avg_waiting_time": 78.89861111111111,
+          "avg_queue_length": 8.006944444444445,
+          "total_throughput": 21612,
+          "total_reward": -59689.5,
+          "avg_reward": -82.90208333333334
+        },
+        {
+          "avg_waiting_time": 85.3236111111111,
+          "avg_queue_length": 8.440277777777778,
+          "total_throughput": 22702,
+          "total_reward": -64471.5,
+          "avg_reward": -89.54375
+        },
+        {
+          "avg_waiting_time": 93.44027777777778,
+          "avg_queue_length": 9.097222222222221,
+          "total_throughput": 23570,
+          "total_reward": -70552.0,
+          "avg_reward": -97.9888888888889
+        },
+        {
+          "avg_waiting_time": 93.15972222222223,
+          "avg_queue_length": 8.88888888888889,
+          "total_throughput": 22721,
+          "total_reward": -70275.0,
+          "avg_reward": -97.60416666666667
+        }
+      ]
+    },
+    "vac": {
+      "controller": "VAC",
+      "num_episodes": 5,
+      "mean_waiting_time": 17.066944444444445,
+      "std_waiting_time": 2.2677956066586438,
+      "mean_queue_length": 3.2683333333333335,
+      "std_queue_length": 0.20198551469882234,
+      "mean_throughput": 17660.6,
+      "std_throughput": 522.4777890015996,
+      "mean_reward": -13464.8,
+      "std_reward": 1699.8271559190953,
+      "all_episodes": [
+        {
+          "avg_waiting_time": 16.788888888888888,
+          "avg_queue_length": 3.3069444444444445,
+          "total_throughput": 17989,
+          "total_reward": -13278.5,
+          "avg_reward": -18.44236111111111
+        },
+        {
+          "avg_waiting_time": 15.069444444444445,
+          "avg_queue_length": 3.1,
+          "total_throughput": 16925,
+          "total_reward": -11966.0,
+          "avg_reward": -16.619444444444444
+        },
+        {
+          "avg_waiting_time": 20.316666666666666,
+          "avg_queue_length": 3.423611111111111,
+          "total_throughput": 17905,
+          "total_reward": -15860.5,
+          "avg_reward": -22.028472222222224
+        },
+        {
+          "avg_waiting_time": 18.883333333333333,
+          "avg_queue_length": 3.529166666666667,
+          "total_throughput": 18309,
+          "total_reward": -14866.5,
+          "avg_reward": -20.647916666666667
+        },
+        {
+          "avg_waiting_time": 14.276388888888889,
+          "avg_queue_length": 2.9819444444444443,
+          "total_throughput": 17175,
+          "total_reward": -11352.5,
+          "avg_reward": -15.76736111111111
+        }
+      ]
+    }
+  }
+}

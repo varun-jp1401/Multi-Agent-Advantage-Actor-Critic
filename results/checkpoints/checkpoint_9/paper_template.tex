@@ -1,0 +1,90 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{hyperref}
+
+\begin{document}
+
+\title{Optimization of Dynamic Traffic Signals Using Multi-Agent Actor-Critic}
+
+\author{
+\IEEEauthorblockN{Apoorv Tiwari, Arnav Jain, Varun John Paul, Yeruva Jaswitha Sharon}\\
+\IEEEauthorblockA{Department of Computer Science\\
+CHRIST University, Bangalore, India\\
+Email: \{apoorv.tiwari, arnav.jain, varun.paul, jaswitha.sharon\}@christuniversity.in}
+}
+
+\maketitle
+
+% Abstract
+\input{abstract.tex}
+
+% Introduction
+\section{Introduction}
+
+Traffic congestion in urban areas poses significant challenges to transportation 
+efficiency, environmental sustainability, and quality of life. Effective traffic 
+signal control is crucial for mitigating these issues, yet traditional approaches 
+face limitations in adaptability and optimization.
+
+Fixed-time traffic signal control, while simple to implement, cannot adapt to 
+dynamic traffic patterns and often results in unnecessary delays. Vehicle actuated 
+control offers some responsiveness but relies on heuristic rules that may not 
+achieve optimal performance. Recent advances in deep reinforcement learning 
+present opportunities for learning truly optimal control policies.
+
+We propose a Multi-Agent Advantage Actor-Critic (MA2C) approach for decentralized 
+traffic signal control. Our contributions include:
+
+\begin{itemize}
+    \item A lane-level multi-agent formulation with shared neural network architecture
+    \item Comprehensive evaluation against fixed-time and adaptive baselines
+    \item Demonstration of 94.6\% improvement over conventional control
+    \item Analysis of training dynamics and convergence properties
+\end{itemize}
+
+% Related Work
+\section{Related Work}
+
+% Methodology
+\input{methodology.tex}
+
+% Results
+\input{results.tex}
+
+% Conclusion
+\section{Conclusion}
+
+We presented a Multi-Agent Advantage Actor-Critic approach for traffic signal 
+control, achieving substantial improvements over conventional methods. Our 
+lane-level formulation with shared networks enables efficient learning while 
+maintaining decentralized execution.
+
+Future work includes: (1) scaling to larger networks, (2) incorporating 
+real-world traffic data, (3) investigating transfer learning across networks, 
+and (4) deployment considerations for real-world systems.
+
+% References
+\begin{thebibliography}{9}
+
+\bibitem{chu2020}
+T. Chu, J. Wang, L. Codeca, and Z. Li,
+``Multi-Agent Deep Reinforcement Learning for Large-Scale Traffic Signal Control,''
+\textit{IEEE Trans. Intelligent Transportation Systems}, vol. 21, no. 3, 2020.
+
+\bibitem{van2016}
+T. van Hasselt, A. Guez, and D. Silver,
+``Deep Reinforcement Learning with Double Q-Learning,''
+\textit{AAAI}, 2016.
+
+\bibitem{mnih2016}
+V. Mnih et al.,
+``Asynchronous Methods for Deep Reinforcement Learning,''
+\textit{ICML}, 2016.
+
+\end{thebibliography}
+
+\end{document}

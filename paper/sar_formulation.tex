@@ -1,0 +1,65 @@
+% SAR Configuration for Paper
+% Auto-generated from Checkpoint 3
+
+\subsection{Problem Formulation}
+
+We formulate traffic signal control as a Markov Decision Process (MDP) 
+defined by the tuple $\langle \mathcal{S}, \mathcal{A}, \mathcal{T}, 
+\mathcal{R}, \gamma \rangle$, where:
+
+\subsubsection{State Space}
+
+Each lane-level agent $i$ observes a state vector $s_i \in \mathbb{R}^8$ comprising:
+
+\begin{equation}
+s_i = [\text{queue}_i, \text{wait}_i, \text{occ}_i, \text{time}_i, \phi_i]
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $\text{queue}_i \in [0,1]$: Normalized queue length (max 50 vehicles)
+    \item $\text{wait}_i \in [0,1]$: Normalized cumulative waiting time (max 300s)
+    \item $\text{occ}_i \in [0,1]$: Lane occupancy percentage
+    \item $\text{time}_i \in [0,1]$: Normalized time since last green (max 120s)
+    \item $\phi_i \in \{0,1\}^4$: One-hot encoding of current signal phase
+\end{itemize}
+
+The global state is $s = [s_1, s_2, \ldots, s_{16}] \in \mathbb{R}^{128}$ 
+for our 16 lane agents.
+
+\subsubsection{Action Space}
+
+The action space $\mathcal{A} = \{0, 1, 2, 3\}$ represents discrete phase 
+selection:
+
+\begin{itemize}
+    \item $a=0$: North-South green phase (30s nominal duration)
+    \item $a=1$: North-South yellow transition (3s fixed)
+    \item $a=2$: East-West green phase (30s nominal duration)
+    \item $a=3$: East-West yellow transition (3s fixed)
+\end{itemize}
+
+Subject to constraints: $t_{\text{green}} \in [10, 60]$ seconds, 
+$t_{\text{yellow}} = 3$ seconds.
+
+\subsubsection{Reward Function}
+
+The immediate reward at time $t$ penalizes congestion:
+
+\begin{equation}
+r_t = -\left(\alpha \sum_{i=1}^{N} w_i(t) + \beta \sum_{i=1}^{N} q_i(t)\right)
+\end{equation}
+
+where $w_i(t)$ is waiting time on lane $i$, $q_i(t)$ is queue length, 
+$\alpha = 1.0$, $\beta = 0.5$, and $N=16$ lanes. The objective is to 
+maximize cumulative discounted reward:
+
+\begin{equation}
+J = \mathbb{E}\left[\sum_{t=0}^{T} \gamma^t r_t\right], \quad \gamma = 0.99
+\end{equation}
+
+\subsubsection{Transition Dynamics}
+
+State transitions $s_{t+1} = \mathcal{T}(s_t, a_t)$ are governed by SUMO 
+traffic simulator physics, incorporating vehicle kinematics, driver behavior, 
+and stochastic arrival processes. Actions are executed at 5-second intervals.

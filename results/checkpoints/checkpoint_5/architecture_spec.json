@@ -1,0 +1,34 @@
+{
+  "checkpoint": 5,
+  "architecture": "MA2C",
+  "state_dim": 8,
+  "action_dim": 4,
+  "actor": {
+    "type": "SharedActor",
+    "input_dim": 8,
+    "output_dim": 4,
+    "hidden_dims": [
+      128,
+      128
+    ],
+    "activation": "ReLU",
+    "output_activation": "Softmax"
+  },
+  "critic": {
+    "type": "SharedCritic",
+    "input_dim": 8,
+    "output_dim": 1,
+    "hidden_dims": [
+      128,
+      128
+    ],
+    "activation": "ReLU"
+  },
+  "optimization": {
+    "actor_lr": 0.0003,
+    "critic_lr": 0.001,
+    "gamma": 0.99,
+    "tau": 0.95,
+    "entropy_coef": 0.01
+  }
+}
