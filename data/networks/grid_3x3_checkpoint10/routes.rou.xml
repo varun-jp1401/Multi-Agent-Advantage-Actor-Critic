@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="4.5" maxSpeed="13.89"/>
+    
+    <!-- EXTREMELY LOW TRAFFIC - probability 0.005 -->
+    <!-- Straight routes (60%) -->
+    <flow id="straight_we_0" type="car" from="w0_00" to="20_e0" begin="0" end="3600" probability="0.003"/>
+    <flow id="straight_we_1" type="car" from="w1_01" to="21_e1" begin="0" end="3600" probability="0.003"/>
+    <flow id="straight_ew_0" type="car" from="e0_20" to="00_w0" begin="0" end="3600" probability="0.003"/>
+    <flow id="straight_ew_1" type="car" from="e1_21" to="01_w1" begin="0" end="3600" probability="0.003"/>
+    
+    <flow id="straight_sn_0" type="car" from="s0_00" to="02_n0" begin="0" end="3600" probability="0.003"/>
+    <flow id="straight_sn_1" type="car" from="s1_10" to="12_n1" begin="0" end="3600" probability="0.003"/>
+    <flow id="straight_ns_0" type="car" from="n0_02" to="00_s0" begin="0" end="3600" probability="0.003"/>
+    <flow id="straight_ns_1" type="car" from="n1_12" to="10_s1" begin="0" end="3600" probability="0.003"/>
+    
+    <!-- Turns (40%) -->
+    <flow id="turn_w_to_n" type="car" from="w0_00" to="02_n0" begin="0" end="3600" probability="0.002"/>
+    <flow id="turn_s_to_e" type="car" from="s0_00" to="20_e0" begin="0" end="3600" probability="0.002"/>
+    <flow id="turn_e_to_s" type="car" from="e1_21" to="10_s1" begin="0" end="3600" probability="0.002"/>
+    <flow id="turn_n_to_w" type="car" from="n1_12" to="01_w1" begin="0" end="3600" probability="0.002"/>
+</routes>

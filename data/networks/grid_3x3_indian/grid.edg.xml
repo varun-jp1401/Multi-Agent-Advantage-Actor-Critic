@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<edges>
+    <!-- Row 0 -->
+    <edge id="w0_00" from="w0" to="0_0" numLanes="2" speed="13.89"/>
+    <edge id="00_10" from="0_0" to="1_0" numLanes="2" speed="13.89"/>
+    <edge id="10_20" from="1_0" to="2_0" numLanes="2" speed="13.89"/>
+    <edge id="20_e0" from="2_0" to="e0" numLanes="2" speed="13.89"/>
+    <edge id="e0_20" from="e0" to="2_0" numLanes="2" speed="13.89"/>
+    <edge id="20_10" from="2_0" to="1_0" numLanes="2" speed="13.89"/>
+    <edge id="10_00" from="1_0" to="0_0" numLanes="2" speed="13.89"/>
+    <edge id="00_w0" from="0_0" to="w0" numLanes="2" speed="13.89"/>
+    
+    <!-- Row 1 -->
+    <edge id="w1_01" from="w1" to="0_1" numLanes="2" speed="13.89"/>
+    <edge id="01_11" from="0_1" to="1_1" numLanes="2" speed="13.89"/>
+    <edge id="11_21" from="1_1" to="2_1" numLanes="2" speed="13.89"/>
+    <edge id="21_e1" from="2_1" to="e1" numLanes="2" speed="13.89"/>
+    <edge id="e1_21" from="e1" to="2_1" numLanes="2" speed="13.89"/>
+    <edge id="21_11" from="2_1" to="1_1" numLanes="2" speed="13.89"/>
+    <edge id="11_01" from="1_1" to="0_1" numLanes="2" speed="13.89"/>
+    <edge id="01_w1" from="0_1" to="w1" numLanes="2" speed="13.89"/>
+    
+    <!-- Row 2 -->
+    <edge id="w2_02" from="w2" to="0_2" numLanes="2" speed="13.89"/>
+    <edge id="02_12" from="0_2" to="1_2" numLanes="2" speed="13.89"/>
+    <edge id="12_22" from="1_2" to="2_2" numLanes="2" speed="13.89"/>
+    <edge id="22_e2" from="2_2" to="e2" numLanes="2" speed="13.89"/>
+    <edge id="e2_22" from="e2" to="2_2" numLanes="2" speed="13.89"/>
+    <edge id="22_12" from="2_2" to="1_2" numLanes="2" speed="13.89"/>
+    <edge id="12_02" from="1_2" to="0_2" numLanes="2" speed="13.89"/>
+    <edge id="02_w2" from="0_2" to="w2" numLanes="2" speed="13.89"/>
+    
+    <!-- Col 0 -->
+    <edge id="s0_00" from="s0" to="0_0" numLanes="2" speed="13.89"/>
+    <edge id="00_01" from="0_0" to="0_1" numLanes="2" speed="13.89"/>
+    <edge id="01_02" from="0_1" to="0_2" numLanes="2" speed="13.89"/>
+    <edge id="02_n0" from="0_2" to="n0" numLanes="2" speed="13.89"/>
+    <edge id="n0_02" from="n0" to="0_2" numLanes="2" speed="13.89"/>
+    <edge id="02_01" from="0_2" to="0_1" numLanes="2" speed="13.89"/>
+    <edge id="01_00" from="0_1" to="0_0" numLanes="2" speed="13.89"/>
+    <edge id="00_s0" from="0_0" to="s0" numLanes="2" speed="13.89"/>
+    
+    <!-- Col 1 -->
+    <edge id="s1_10" from="s1" to="1_0" numLanes="2" speed="13.89"/>
+    <edge id="10_11" from="1_0" to="1_1" numLanes="2" speed="13.89"/>
+    <edge id="11_12" from="1_1" to="1_2" numLanes="2" speed="13.89"/>
+    <edge id="12_n1" from="1_2" to="n1" numLanes="2" speed="13.89"/>
+    <edge id="n1_12" from="n1" to="1_2" numLanes="2" speed="13.89"/>
+    <edge id="12_11" from="1_2" to="1_1" numLanes="2" speed="13.89"/>
+    <edge id="11_10" from="1_1" to="1_0" numLanes="2" speed="13.89"/>
+    <edge id="10_s1" from="1_0" to="s1" numLanes="2" speed="13.89"/>
+    
+    <!-- Col 2 -->
+    <edge id="s2_20" from="s2" to="2_0" numLanes="2" speed="13.89"/>
+    <edge id="20_21" from="2_0" to="2_1" numLanes="2" speed="13.89"/>
+    <edge id="21_22" from="2_1" to="2_2" numLanes="2" speed="13.89"/>
+    <edge id="22_n2" from="2_2" to="n2" numLanes="2" speed="13.89"/>
+    <edge id="n2_22" from="n2" to="2_2" numLanes="2" speed="13.89"/>
+    <edge id="22_21" from="2_2" to="2_1" numLanes="2" speed="13.89"/>
+    <edge id="21_20" from="2_1" to="2_0" numLanes="2" speed="13.89"/>
+    <edge id="20_s2" from="2_0" to="s2" numLanes="2" speed="13.89"/>
+</edges>

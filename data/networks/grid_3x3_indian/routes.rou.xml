@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<routes>
+    <vType id="car" accel="2.6" decel="4.5" sigma="0.5" length="4.5" maxSpeed="13.89"/>
+    
+    <!-- REALISTIC TRAFFIC - 0.02 probability -->
+    
+    <!-- STRAIGHT routes (50%) -->
+    <flow id="str_we_0" type="car" from="w0_00" to="20_e0" begin="0" end="3600" probability="0.01"/>
+    <flow id="str_we_1" type="car" from="w1_01" to="21_e1" begin="0" end="3600" probability="0.01"/>
+    <flow id="str_we_2" type="car" from="w2_02" to="22_e2" begin="0" end="3600" probability="0.01"/>
+    <flow id="str_ew_0" type="car" from="e0_20" to="00_w0" begin="0" end="3600" probability="0.01"/>
+    <flow id="str_ew_1" type="car" from="e1_21" to="01_w1" begin="0" end="3600" probability="0.01"/>
+    
+    <flow id="str_sn_0" type="car" from="s0_00" to="02_n0" begin="0" end="3600" probability="0.01"/>
+    <flow id="str_sn_1" type="car" from="s1_10" to="12_n1" begin="0" end="3600" probability="0.01"/>
+    <flow id="str_sn_2" type="car" from="s2_20" to="22_n2" begin="0" end="3600" probability="0.01"/>
+    <flow id="str_ns_0" type="car" from="n0_02" to="00_s0" begin="0" end="3600" probability="0.01"/>
+    <flow id="str_ns_1" type="car" from="n1_12" to="10_s1" begin="0" end="3600" probability="0.01"/>
+    
+    <!-- LEFT TURNS (25%) -->
+    <flow id="left_w_to_s"  type="car" from="w0_00"  to="00_s0" begin="0" end="3600" probability="0.005"/>
+    <flow id="left_w_to_s2" type="car" from="w1_01"  to="00_s0" begin="0" end="3600" probability="0.005"/>  <!-- was 01_s0 (non-existent) -->
+    <flow id="left_e_to_n"  type="car" from="e0_20"  to="22_n2" begin="0" end="3600" probability="0.005"/>  <!-- was 20_n2 (non-existent) -->
+    <flow id="left_e_to_n2" type="car" from="e1_21"  to="22_n2" begin="0" end="3600" probability="0.005"/>  <!-- was 21_n2 (non-existent) -->
+    <flow id="left_s_to_w"  type="car" from="s0_00"  to="00_w0" begin="0" end="3600" probability="0.005"/>
+    <flow id="left_s_to_w2" type="car" from="s1_10"  to="00_w0" begin="0" end="3600" probability="0.005"/>  <!-- was 10_w0 (non-existent) -->
+    <flow id="left_n_to_e"  type="car" from="n0_02"  to="22_e2" begin="0" end="3600" probability="0.005"/>  <!-- was 02_e2 (non-existent) -->
+    <flow id="left_n_to_e2" type="car" from="n1_12"  to="22_e2" begin="0" end="3600" probability="0.005"/>  <!-- was 12_e2 (non-existent) -->
+    
+    <!-- RIGHT TURNS (20%) -->
+    <flow id="right_w_to_n"  type="car" from="w0_00"  to="02_n0" begin="0" end="3600" probability="0.004"/>
+    <flow id="right_w_to_n2" type="car" from="w1_01"  to="02_n0" begin="0" end="3600" probability="0.004"/>
+    <flow id="right_e_to_s"  type="car" from="e0_20"  to="20_s2" begin="0" end="3600" probability="0.004"/>
+    <flow id="right_e_to_s2" type="car" from="e1_21"  to="20_s2" begin="0" end="3600" probability="0.004"/>  <!-- was 21_s2 (non-existent) -->
+    <flow id="right_s_to_e"  type="car" from="s0_00"  to="20_e0" begin="0" end="3600" probability="0.004"/>
+    <flow id="right_s_to_e2" type="car" from="s1_10"  to="20_e0" begin="0" end="3600" probability="0.004"/>
+    <flow id="right_n_to_w"  type="car" from="n0_02"  to="00_w0" begin="0" end="3600" probability="0.004"/>
+    <flow id="right_n_to_w2" type="car" from="n1_12"  to="01_w1" begin="0" end="3600" probability="0.004"/>  <!-- was 10_w1 (non-existent) -->
+    
+    <!-- U-TURNS (5%) -->
+    <flow id="uturn_we"  type="car" from="w0_00"  to="00_w0" begin="0" end="3600" probability="0.001"/>
+    <flow id="uturn_ew"  type="car" from="e0_20"  to="20_e0" begin="0" end="3600" probability="0.001"/>
+    <flow id="uturn_sn"  type="car" from="s0_00"  to="00_s0" begin="0" end="3600" probability="0.001"/>
+    <flow id="uturn_ns"  type="car" from="n0_02"  to="02_n0" begin="0" end="3600" probability="0.001"/>
+</routes>

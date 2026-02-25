@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nodes>
+    <!-- 3x3 traffic light grid -->
+    <node id="0_0" x="0" y="0" type="traffic_light"/>
+    <node id="0_1" x="0" y="200" type="traffic_light"/>
+    <node id="0_2" x="0" y="400" type="traffic_light"/>
+    <node id="1_0" x="200" y="0" type="traffic_light"/>
+    <node id="1_1" x="200" y="200" type="traffic_light"/>
+    <node id="1_2" x="200" y="400" type="traffic_light"/>
+    <node id="2_0" x="400" y="0" type="traffic_light"/>
+    <node id="2_1" x="400" y="200" type="traffic_light"/>
+    <node id="2_2" x="400" y="400" type="traffic_light"/>
+    
+    <!-- Boundary nodes -->
+    <node id="w0" x="-100" y="0" type="priority"/>
+    <node id="w1" x="-100" y="200" type="priority"/>
+    <node id="w2" x="-100" y="400" type="priority"/>
+    <node id="e0" x="500" y="0" type="priority"/>
+    <node id="e1" x="500" y="200" type="priority"/>
+    <node id="e2" x="500" y="400" type="priority"/>
+    <node id="s0" x="0" y="-100" type="priority"/>
+    <node id="s1" x="200" y="-100" type="priority"/>
+    <node id="s2" x="400" y="-100" type="priority"/>
+    <node id="n0" x="0" y="500" type="priority"/>
+    <node id="n1" x="200" y="500" type="priority"/>
+    <node id="n2" x="400" y="500" type="priority"/>
+</nodes>
